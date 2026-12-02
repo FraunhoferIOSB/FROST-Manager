@@ -93,7 +93,9 @@ public class GuiControllerDefault implements EntityGuiController {
         }
         Set<EntityPropertyMain> entityProperties = entityType.getEntityProperties();
         for (EntityPropertyMain ep : entityProperties) {
-            final boolean editableProp = editable && !ep.isReadOnly();
+            final boolean isNew = entity.getService() == null;
+            final boolean isPk = entityType.getPrimaryKey().getKeyProperties().contains(ep);
+            final boolean editableProp = editable && (!ep.isReadOnly() || isNew && isPk);
             addGuiElement(ep.getJsonName(), ep, editableProp, gridProperties);
         }
         if (accordionLinks != null) {

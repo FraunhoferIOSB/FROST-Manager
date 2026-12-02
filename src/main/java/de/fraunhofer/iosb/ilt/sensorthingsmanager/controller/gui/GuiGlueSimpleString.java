@@ -61,9 +61,6 @@ public class GuiGlueSimpleString implements PropertyGuiGlue<GuiGlueSimpleString>
 
     @Override
     public void guiToEntity() {
-        if (property.isReadOnly()) {
-            return;
-        }
         final String value = field.getText();
         if (property.isNullable() && value.length() == 0) {
             entity.setProperty(property, null);
